@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroPod — 5th Gen White</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="sidebar-container">
+
+    
+    <section class="ipod-body" aria-label="RetroPod Music Controller">
+
+      <!-- Color LCD Screen -->
+      <div class="ipod-screen">
+        <div class="status-bar">
+          <span id="status-indicator">❚❚ Paused</span>
+          <span class="battery-icon" aria-label="Battery full"></span>
+        </div>
+
+        <div class="now-playing">
+          <div class="album-art" id="album-art">♪</div>
+          <div class="track-info">
+            <p class="track-title" id="song-title">Blinding Lights</p>
+            <p class="track-artist" id="song-artist">The Weeknd</p>
+            <p class="track-duration" id="song-duration">3:20</p>
+          </div>
+        </div>
+
+        <!-- Classic iPod Blue Volume / Progress Bar -->
+        <div class="volume-display">
+          <span class="vol-label">VOL</span>
+          <div class="volume-track">
+            <div class="volume-fill" id="volume-fill" style="width: 50%;"></div>
+          </div>
+          <span class="vol-percent" id="volume-text">50%</span>
+        </div>
+      </div>
+
+      <!-- Classic Light-Gray Click Wheel -->
+      <div class="click-wheel">
+        <button class="wheel-btn btn-top" id="btn-menu" title="Menu">MENU</button>
+        <button class="wheel-btn btn-left" id="btn-prev" title="Previous Track">⏮</button>
+        <button class="wheel-btn btn-right" id="btn-next" title="Next Track">⏭</button>
+        <button class="wheel-btn btn-bottom" id="btn-play" title="Play / Pause">⏯</button>
+        <button class="center-btn" id="btn-center" title="Play / Pause"></button>
+      </div>
+
+      <!-- Compact Volume Rocker (Maps to PATCH /player/volume) -->
+      <div class="volume-controls">
+        <button class="vol-btn" id="btn-vol-down" title="Volume Down">− Vol</button>
+        <button class="vol-btn" id="btn-vol-up" title="Volume Up">+ Vol</button>
+      </div>
+
+    </section>
+
+    <!-- Scrollable Playlist Panel Underneath -->
+    <section class="playlist-panel" aria-label="Playlist">
+      <div class="playlist-header">
+        <span>Up Next</span>
+        <span class="track-count" id="track-count">3 tracks</span>
+      </div>
+
+      <ul class="playlist-list" id="playlist-list">
+        <li class="track-item active" data-song-id="s1">
+          <div class="track-item-text">
+            <span class="item-title">Blinding Lights</span>
+            <span class="item-artist">The Weeknd</span>
+          </div>
+          <span class="item-time">3:20</span>
+        </li>
+        <li class="track-item" data-song-id="s2">
+          <div class="track-item-text">
+            <span class="item-title">Levitating</span>
+            <span class="item-artist">Dua Lipa</span>
+          </div>
+          <span class="item-time">3:23</span>
+        </li>
+        <li class="track-item" data-song-id="s3">
+          <div class="track-item-text">
+            <span class="item-title">Starboy</span>
+            <span class="item-artist">The Weeknd</span>
+          </div>
+          <span class="item-time">3:50</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>

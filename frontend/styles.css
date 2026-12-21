@@ -1,0 +1,340 @@
+/* --- 5th-Gen White Theme Variables --- */
+:root {
+  --bg-page: #1e1e1e;           /* Matches VS Code dark sidebar backdrop */
+  --shell-top: #ffffff;         /* Glossy acrylic white top highlight */
+  --shell-bottom: #e8eaef;      /* Soft pearl shading near bottom */
+  --shell-border: #d0d4dc;
+  --wheel-bg: #d9dce2;          /* Classic 5th-gen light-gray wheel */
+  --wheel-text: #ffffff;
+  --screen-bg: #f8fbff;         /* Crisp bright LCD */
+  --ipod-blue: #2d7ff9;         /* Signature 5th-gen selection blue */
+  --ipod-blue-dark: #1b5fd1;
+  --text-dark: #1c1f26;
+  --text-muted: #6b7280;
+}
+
+/* Box Model Reset: padding and borders stay INSIDE set widths */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  padding: 16px 10px;
+}
+
+/* Fixed sidebar width so it mirrors a real VS Code panel */
+.sidebar-container {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.ipod-body {
+  background: linear-gradient(160deg, var(--shell-top) 0%, var(--shell-bottom) 100%);
+  border: 1px solid var(--shell-border);
+  border-radius: 22px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Color LCD Screen --- */
+.ipod-screen {
+  width: 100%;
+  background: var(--screen-bg);
+  border: 3px solid #2b2f38;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.status-bar {
+  background: linear-gradient(180deg, #eef2f7 0%, #d5dce6 100%);
+  border-bottom: 1px solid #bfc7d4;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.battery-icon {
+  width: 18px;
+  height: 9px;
+  border: 1.5px solid #374151;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #34c759 85%, transparent 85%);
+  position: relative;
+}
+
+.battery-icon::after {
+  content: "";
+  position: absolute;
+  right: -3.5px;
+  top: 1.5px;
+  width: 2px;
+  height: 4px;
+  background: #374151;
+  border-radius: 0 1px 1px 0;
+}
+
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+}
+
+.album-art {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--ipod-blue), #60a5fa);
+  color: #ffffff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(45, 127, 249, 0.35);
+}
+
+.track-info {
+  min-width: 0; /* Allows long song titles to clip cleanly with "..." */
+}
+
+.track-title {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-duration {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-top: 3px;
+}
+
+/* Blue LCD Volume Bar */
+.volume-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  border-top: 1px solid #e5e9f0;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.volume-track {
+  flex: 1;
+  height: 7px;
+  background: #dde3ec;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.volume-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #5ea0ff 0%, var(--ipod-blue) 100%);
+  border-radius: 4px;
+  transition: width 0.18s ease;
+}
+
+/* --- Circular Click Wheel --- */
+.click-wheel {
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #e4e7ec, var(--wheel-bg));
+  border: 1px solid #c5c9d1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.7);
+}
+
+.wheel-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  color: var(--wheel-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  padding: 8px;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.wheel-btn:hover {
+  opacity: 0.75;
+}
+
+.wheel-btn:active {
+  transform: scale(0.9);
+}
+
+.btn-top    { top: 6px; }
+.btn-bottom { bottom: 6px; font-size: 13px; }
+.btn-left   { left: 8px; font-size: 13px; }
+.btn-right  { right: 8px; font-size: 13px; }
+
+.center-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #eceef2 100%);
+  border: 1px solid #c7cbd3;
+  cursor: pointer;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.center-btn:hover {
+  background: #f3f5f8;
+}
+
+.center-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- Volume Controls --- */
+.volume-controls {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.vol-btn {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 8px;
+  border: 1px solid #cfd4dd;
+  background: #f5f7fa;
+  color: #374151;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.vol-btn:hover {
+  background: #e6ebf2;
+}
+
+.vol-btn:active {
+  transform: scale(0.97);
+}
+
+/* --- Playlist Panel --- */
+.playlist-panel {
+  background: #252526;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #e5e7eb;
+}
+
+.playlist-header {
+  padding: 9px 12px;
+  border-bottom: 1px solid #333333;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+}
+
+.playlist-list {
+  list-style: none;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.track-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #2d2d30;
+  transition: background 0.15s ease;
+}
+
+.track-item:last-child {
+  border-bottom: none;
+}
+
+.track-item:hover {
+  background: #2f333d;
+}
+
+/* Classic 5th-Gen Blue Selection Highlight */
+.track-item.active {
+  background: linear-gradient(180deg, var(--ipod-blue) 0%, var(--ipod-blue-dark) 100%);
+  color: #ffffff;
+}
+
+.track-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item-title {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-artist {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+.track-item.active .item-artist,
+.track-item.active .item-time {
+  color: #dbeafe;
+}
+
+.item-time {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-left: 8px;
+}
